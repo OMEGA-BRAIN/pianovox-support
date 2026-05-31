@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PIANOVOX Support | OMEGA BRAIN</title>
+
+<style>
+:root{
+  --bg:#0F1F0A;
+  --bg2:#172912;
+  --panel:#213817;
+  --panel-deep:#13240D;
+  --gold:#EBC72E;
+  --amber:#FF941F;
+  --green:#38E066;
+  --leaf:#59AD47;
+  --ivory:#F7F2E0;
+  --ebony:#1A170F;
+  --text:#F5EED1;
+  --sub:#C9C299;
+  --muted:#858060;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at top right,rgba(235,199,46,.22),transparent 30%),
+    radial-gradient(circle at 4% 18%,rgba(255,148,31,.13),transparent 25%),
+    radial-gradient(circle at 88% 84%,rgba(56,224,102,.13),transparent 28%),
+    linear-gradient(rgba(235,199,46,.060) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(89,173,71,.070) 1px,transparent 1px),
+    linear-gradient(180deg,var(--bg2),var(--bg));
+  background-size:auto,auto,auto,44px 44px,44px 44px,auto;
+  line-height:1.8;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(118deg,transparent 0 35%,rgba(235,199,46,.08) 36%,transparent 40%),
+    linear-gradient(248deg,transparent 0 58%,rgba(56,224,102,.07) 59%,transparent 64%),
+    radial-gradient(ellipse at 10% 76%,rgba(89,173,71,.13) 0 7%,transparent 8%),
+    radial-gradient(ellipse at 86% 18%,rgba(235,199,46,.10) 0 6%,transparent 7%);
+  opacity:.95;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1320px;margin:auto;padding:18px}
+.shell{
+  position:relative;
+  border-radius:30px;
+  border:1px solid rgba(235,199,46,.34);
+  background:linear-gradient(145deg,rgba(19,36,13,.93),rgba(15,31,10,.96));
+  overflow:hidden;
+  box-shadow:0 26px 90px rgba(0,0,0,.44),0 0 56px rgba(235,199,46,.13);
+}
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:24px 34px;
+  border-bottom:1px solid rgba(235,199,46,.24);
+}
+.logo-title{
+  font-size:42px;
+  font-weight:900;
+  letter-spacing:.14em;
+  color:var(--text);
+  text-shadow:0 0 18px rgba(235,199,46,.58),0 0 34px rgba(56,224,102,.18);
+}
+.logo-sub{color:var(--muted);font-size:11px;letter-spacing:.28em;font-weight:900}
+.links{display:flex;gap:28px;color:var(--sub);font-size:15px;font-weight:800}
+.hero{
+  display:grid;
+  grid-template-columns:360px 1fr;
+  align-items:center;
+  gap:48px;
+  padding:56px 48px 66px;
+}
+.app-icon{
+  width:100%;
+  border-radius:48px;
+  box-shadow:0 24px 58px rgba(0,0,0,.45),0 0 34px rgba(235,199,46,.28),0 0 70px rgba(56,224,102,.16);
+}
+.icon-fallback{
+  width:100%;
+  aspect-ratio:1;
+  display:grid;
+  place-items:center;
+  border-radius:48px;
+  border:1px solid rgba(235,199,46,.44);
+  background:
+    radial-gradient(circle at 30% 22%,rgba(235,199,46,.35),transparent 30%),
+    linear-gradient(145deg,#172912,#0F1F0A 58%,#213817);
+  box-shadow:0 24px 58px rgba(0,0,0,.42),0 0 48px rgba(235,199,46,.22);
+}
+.icon-fallback span{
+  color:var(--text);
+  font-size:102px;
+  font-weight:900;
+  letter-spacing:.08em;
+  text-shadow:0 0 24px rgba(235,199,46,.78),0 0 42px rgba(56,224,102,.30);
+}
+.center{text-align:center}
+.badge{
+  display:inline-block;
+  background:rgba(255,148,31,.12);
+  color:var(--amber);
+  font-weight:900;
+  padding:10px 24px;
+  border-radius:999px;
+  border:1px solid rgba(255,148,31,.28);
+  letter-spacing:.16em;
+  font-size:13px;
+  margin-bottom:22px;
+  box-shadow:0 0 24px rgba(255,148,31,.12);
+}
+h1{
+  font-size:clamp(62px,9vw,132px);
+  line-height:.9;
+  letter-spacing:.09em;
+  color:var(--text);
+  text-shadow:0 0 24px rgba(235,199,46,.60),0 0 52px rgba(56,224,102,.22);
+}
+.hero-sub{
+  margin-top:16px;
+  color:var(--gold);
+  font-size:20px;
+  font-weight:900;
+  letter-spacing:.34em;
+}
+.lead{
+  max-width:790px;
+  margin:24px auto 0;
+  color:var(--sub);
+  font-size:21px;
+  line-height:1.9;
+}
+section{
+  margin:22px;
+  padding:28px;
+  border-radius:24px;
+  border:1px solid rgba(235,199,46,.22);
+  background:linear-gradient(145deg,rgba(33,56,23,.70),rgba(19,36,13,.76));
+  box-shadow:0 14px 42px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.04);
+}
+h2{
+  color:var(--gold);
+  margin-bottom:22px;
+  font-size:32px;
+  letter-spacing:.08em;
+  text-shadow:0 0 20px rgba(235,199,46,.28);
+}
+.steps{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:14px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+}
+.card,.step{
+  border-radius:18px;
+  border:1px solid rgba(235,199,46,.20);
+  background:linear-gradient(145deg,rgba(15,31,10,.72),rgba(33,56,23,.58));
+  padding:20px;
+}
+.step{text-align:center}
+.num{
+  width:42px;height:42px;
+  margin:0 auto 12px;
+  display:grid;place-items:center;
+  border-radius:50%;
+  background:linear-gradient(145deg,var(--gold),var(--amber));
+  color:#141A09;
+  font-weight:900;
+  box-shadow:0 0 22px rgba(235,199,46,.34);
+}
+.card h3,.step h3{
+  color:var(--amber);
+  margin-bottom:10px;
+  font-size:20px;
+  letter-spacing:.02em;
+}
+.card p,.step p,.notice{color:var(--sub)}
+.contact{
+  display:inline-block;
+  margin-top:18px;
+  padding:18px 28px;
+  border-radius:18px;
+  background:rgba(235,199,46,.10);
+  border:1px solid rgba(235,199,46,.30);
+  color:var(--text);
+  font-size:28px;
+  font-weight:900;
+  box-shadow:0 0 28px rgba(235,199,46,.14);
+  word-break:break-all;
+}
+.notice{margin-top:16px;line-height:1.9}
+footer{
+  padding:36px;
+  text-align:center;
+  color:var(--muted);
+  letter-spacing:.18em;
+  font-weight:800;
+}
+@media(max-width:1100px){
+  .hero{grid-template-columns:1fr;text-align:center}
+  .app-icon,.icon-fallback{max-width:340px;margin:auto}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  nav{display:block;text-align:center}
+  .links{justify-content:center;flex-wrap:wrap;margin-top:16px}
+}
+@media(max-width:650px){
+  .wrap{padding:10px}
+  nav{padding:22px 18px}
+  .hero{padding:36px 20px 44px}
+  section{margin:14px;padding:20px}
+  .steps{grid-template-columns:1fr}
+  .links{gap:16px;font-size:13px}
+  .logo-title{font-size:32px}
+  .contact{font-size:20px}
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<div class="shell">
+
+<nav>
+  <div>
+    <div class="logo-title">PIANOVOX</div>
+    <div class="logo-sub">CHORD / PIANO / NEXT GUIDE</div>
+  </div>
+  <div class="links">
+    <span>How to Use</span>
+    <span>Features</span>
+    <span>FAQ</span>
+    <span>Privacy</span>
+    <span>Contact</span>
+    <a href="../">Japanese</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <img class="app-icon" src="../app-icon.png" alt="PIANOVOX App Icon" onerror="this.replaceWith(document.getElementById('fallback-icon').content.cloneNode(true))">
+  <template id="fallback-icon"><div class="icon-fallback"><span>PV</span></div></template>
+
+  <div class="center">
+    <div class="badge">PIANO CHORD SYSTEM</div>
+    <h1>PIANOVOX</h1>
+    <div class="hero-sub">OFFICIAL SUPPORT</div>
+    <p class="lead">
+      PIANOVOX is a music practice and production app for checking chord tones on a piano keyboard while choosing a root note, chord type, and inversion. Use PLAY to hear the chord, then explore NEXT CHORD suggestions for the next harmonic move.
+    </p>
+  </div>
+</div>
+
+<section>
+<h2>HOW TO USE</h2>
+<div class="steps">
+  <div class="step"><div class="num">1</div><h3>Select Root</h3><p>Choose the note you want to use as the chord root.</p></div>
+  <div class="step"><div class="num">2</div><h3>Select Chord</h3><p>Pick a chord type such as major, minor, or seventh.</p></div>
+  <div class="step"><div class="num">3</div><h3>Adjust Inversion</h3><p>Switch between root position and inversions to compare voicings.</p></div>
+  <div class="step"><div class="num">4</div><h3>Check Keyboard</h3><p>Chord tones are highlighted on the piano keyboard with note names.</p></div>
+  <div class="step"><div class="num">5</div><h3>Play Sound</h3><p>Press PLAY to hear the selected chord and confirm its color.</p></div>
+  <div class="step"><div class="num">6</div><h3>Move Next</h3><p>Use NEXT CHORD to find natural follow-up chord ideas.</p></div>
+</div>
+</section>
+
+<section>
+<h2>FEATURES</h2>
+<div class="grid">
+  <div class="card"><h3>CHORD GUIDE</h3><p>Quickly check chord tones from a root note and chord type.</p></div>
+  <div class="card"><h3>PIANO KEYBOARD</h3><p>See chord tones directly on a visual piano keyboard.</p></div>
+  <div class="card"><h3>PLAY SOUND</h3><p>Hear the selected chord and connect the shape with the sound.</p></div>
+  <div class="card"><h3>NEXT CHORD</h3><p>Display suggested chords that can follow the current chord.</p></div>
+</div>
+</section>
+
+<section>
+<h2>FAQ</h2>
+<div class="grid">
+  <div class="card"><h3>Do I need an account?</h3><p>No. PIANOVOX can be used without login or account registration.</p></div>
+  <div class="card"><h3>Does it record audio?</h3><p>No. PIANOVOX does not record audio or use microphone input.</p></div>
+  <div class="card"><h3>Can beginners use it?</h3><p>Yes. The keyboard view and playback help you connect chord shapes with sound.</p></div>
+  <div class="card"><h3>What does Pro unlock?</h3><p>Pro unlocks selected advanced features such as additional chord types. Purchases are handled by the App Store.</p></div>
+</div>
+</section>
+
+<section>
+<h2>CONTACT</h2>
+<p>For bug reports, support requests, or questions about displayed content, please contact:</p>
+<div class="contact">omegabrain.app@gmail.com</div>
+</section>
+
+<section>
+<h2>PRIVACY POLICY</h2>
+<p class="notice">
+PIANOVOX does not collect audio, images, location information, contacts, or account information inside the app. No login or account registration is required. Information related to in-app purchases and App Store purchase processing may be handled through Apple's systems.
+</p>
+</section>
+
+<footer>© OMEGA BRAIN / PIANOVOX</footer>
+
+</div>
+</div>
+</body>
+</html>
